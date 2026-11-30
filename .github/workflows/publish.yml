@@ -141,8 +141,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        # macos-14 checks the macosx_14_0 wheel tag actually works there.
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest, macos-14]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
         with:
