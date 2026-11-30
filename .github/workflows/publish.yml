@@ -141,7 +141,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        # macos-14 checks the macosx_14_0 wheel tag actually works there.
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest, macos-14]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -164,6 +165,18 @@ jobs:
           python -m pip install --no-index --only-binary :all: --find-links dist/ pymicro-wakeword
 
       - name: Test wheel
+        run: |
+          python -m pytest tests
+
+      # The sdist must build a working wheel on every platform, not just the
+      # one it was made on (issue #23).
+      - name: Install sdist
+        shell: bash
+        run: |
+          python -m pip uninstall -y pymicro-wakeword
+          python -m pip install --no-binary pymicro-wakeword dist/*.tar.gz
+
+      - name: Test sdist
         run: |
           python -m pytest tests
 

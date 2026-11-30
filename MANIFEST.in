@@ -1,3 +1,7 @@
 recursive-include pymicro_wakeword/models *.json
 recursive-include pymicro_wakeword/models *.tflite
-recursive-include pymicro_wakeword/lib *
+
+# Ship the prebuilt library for every platform; setup.py copies the one for
+# the build host into pymicro_wakeword/lib/ when a wheel is built.
+recursive-include lib *
+prune pymicro_wakeword/lib
