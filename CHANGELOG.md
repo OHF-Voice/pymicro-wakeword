@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.5.1
+
+- Fix installing from the sdist on non-Linux platforms (#23)
+  - The sdist only contained the Linux `libtensorflowlite_c.so`, so a wheel
+    built from it on macOS failed with `not a mach-o file`
+  - The sdist now ships the library for every platform and the build copies
+    the one for the host
+- Tag the macOS wheel `macosx_14_0_arm64` instead of `macosx_15_0_arm64` so
+  macOS 14 installs the wheel instead of the sdist
+
 ## 2.5.0
 
 - Update `okay_nabu` model to the `okay_nabu_20241226.3` release
